@@ -65,21 +65,19 @@ void HistogramAnalysis(const std::string& input_file = "my_clas12_data.hipo") {
         p.PhiCM();       
         p.RegisterCalc("tb", rad::physics::TBot);
          
-        p.ParticleP({ScatEle(), "pip", "pim", "proton"});
-        p.ParticleTheta({ScatEle(), "pip", "pim", "proton"});
+	p.ParticleTheta({ScatEle(), "pip", "pim", "proton"});
     };
 
    
     // =================================================================================
     // 5. HISTOGRAM RECIPE (With Splitting!)
     // =================================================================================
-    auto histogram_recipe = [](rad::histo::Histogrammer& h) {
-        
+    auto histogram_recipe = [](rad::histo::Histogrammer& h) {       
         // A. DEFINE THE SPLIT AXIS
         // Syntax: AddSplit(SplitName, TargetCol, Bins, Min, Max)
         // This sets up 4 discrete Q2 bins between 1.0 and 5.0 GeV^2.
         // NOTE: We drop the "rec_" prefix for "Q2" here!
-      h.AddSplit("Q2_Bin", "Q2", 4, 0, 1.0);
+        h.AddSplit("Q2_Bin", "Q2", 4, 0, 1.0);
 
         // B. BOOK THE HISTOGRAMS
         // Every histogram below will automatically be generated 4 times (once per Q2 bin).
